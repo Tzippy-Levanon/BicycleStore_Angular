@@ -1,0 +1,7 @@
+@if(btnValue || btnIcon)
+{
+<button appChangeStyle (click)="btn()" [disabled]="disabled">
+  {{btnValue}}
+  <i [class]="btnIcon"></i>
+</button>
+}

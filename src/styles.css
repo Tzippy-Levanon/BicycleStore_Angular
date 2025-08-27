@@ -1,0 +1,28 @@
+body {
+    background-color: #333; /* צבע הרקע */
+    color: #ffcc00; /* צבע הטקסט */
+    font-family: Arial, sans-serif; /* גופן ברירת מחדל */
+}
+
+h2 {
+    color: #333; /* צבע כותרת כהה */
+}
+
+/* סגנון עבור הקלטים (input) */
+.form-control {
+    border: 1px solid #ffcc00; /* גבול צהוב */
+    border-radius: 4px; /* פינות מעוגלות */
+}
+
+.form-control:focus {
+    border-color: #ffcc00; /* גבול בצבע צהוב כשמרכזים */
+    box-shadow: 0 0 5px rgba(255, 204, 0, 0.5); /* צל דק */
+}
+
+button{
+  border-radius: 7px;
+}
+
+button:hover{
+    cursor: pointer;
+}

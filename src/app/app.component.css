@@ -1,0 +1,68 @@
+.bicycle-navbar {
+    background: black; /* צבע רקע כהה */
+    border-bottom: 3px solid #ffcc00; /* קו תחתון הזהב */
+}
+
+.navbar-logo {
+    height: 88px; /* גודל הלוגו */
+    margin-left: 20px; /* הזזת הלוגו קצת ימינה */
+}
+
+.navbar-nav {
+    display: flex; /* פריסה אופקית */
+    justify-content: flex-start; /* מרכז את הפריטים */
+    flex-grow: 1; /* מאפשר לקישורים לתפוס את כל הרוחב הזמין */
+    margin-right: 50px;
+}
+
+.bicycle-link {
+    font-family: 'Arial', sans-serif;
+    font-size: 1.2rem;
+    color: #fff;
+    padding: 10px 20px; /* מרווחים */
+    position: relative; /* הכנה להדגשה */
+    margin: 0 10px; /* הפרדה בין הקישורים */
+    transition: color 2s; /* מעבר צבע */
+}
+
+.bicycle-link:hover {
+    color: #ffcc00; /* צבע הכיתוב בזמן ריחוף */
+}
+
+.bicycle-link::before {
+    content: ''; /* הוספת קו מתחת */
+    position: absolute;
+    left: 50%; /* מתחילים מהמקום המרכזי */
+    bottom: 0; /* קו למטה */
+    height: 4px; /* גובה הקו */
+    width: 0%; /* רוחב התחלתי */
+    background-color: #ffcc00; /* צבע קו פעיל */
+    transition: width 0.4s ease, left 0.4s ease; /* מעבר חלק */
+    transform: translateX(-50%); /* ממקם את הקו למרכז */
+}
+
+.bicycle-link:hover::before,
+.bicycle-link.active::before {
+    width: 100%; /* קו מתחת לכל קישור עובר את כל הרצפה */
+}
+
+/* .active{
+    color: #ffcc00;
+} */
+
+#img{
+    width: 10px;
+    height: 10px;
+    margin-right: 80%;
+    cursor: pointer;
+}
+
+#img:hover{
+    cursor: pointer;
+}
+
+@media (max-width: 576px) {
+    .bicycle-link {
+        padding: 10px 15px; /* התאמת רפיון למובייל */
+    }
+}

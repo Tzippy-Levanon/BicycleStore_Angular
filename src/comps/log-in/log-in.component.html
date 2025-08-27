@@ -1,0 +1,65 @@
+<br><br><br><br>
+<div class="container">
+    <br>
+    <h2>{{this.cs.formType}}</h2>
+    <br>
+    <form (ngSubmit)="submit()" #myForm="ngForm" class="form-horizontal">
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="custName">Customer Name:</label>
+            <div class="col-sm-10">
+                <input type="text" class="form-control" required pattern="[A-Z]{1}[a-z]+ [A-Z]{1}[a-z]+" id="custName"
+                    placeholder="Enter customer's first and last name" name="custName" [(ngModel)]="cust.CustName"
+                    value="{{this.cs.logInCust.CustName}}" #validCustName="ngModel">
+                @if(validCustName.invalid && (validCustName.touched || validCustName.dirty)){
+                <h6 style="color: red; font-size: smaller;" [hidden]="!validCustName.errors!['required']">This field is required.</h6>
+                <h6 style="color: red; font-size: smaller;" [hidden]="!validCustName.errors!['pattern']">
+                    Name in English only. Remember the first letter should be uppercase in the first and last name.</h6>
+                }
+            </div>
+        </div>
+
+        <!-- תוספת בטופס הרשמה -->
+       @if(this.cs.flagSignUp){ 
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="phone">Phone:</label>
+            <div class="col-sm-10">
+                <input type="text" class="form-control" required pattern="[0-9]{9,10}" maxlength="10" id="phone"
+                    placeholder="Enter phone" name="phone" [(ngModel)]="cust.Phone" #validPhone="ngModel">
+                @if(validPhone.invalid && (validPhone.touched || validPhone.dirty)){
+                <h6 style="color: red; font-size: smaller;" [hidden]="!validPhone.errors!['required']">This field is required.</h6>
+                <h6 style="color: red; font-size: smaller;" [hidden]="!validPhone.errors!['pattern']">Invalid phone number.</h6>
+                }
+            </div>
+        </div>}
+
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="email">Email:</label>
+            <div class="col-sm-10">
+                <input type="email" class="form-control" required pattern="[A-Za-z.0-9]+@(gmail.com|co.il|.net)"
+                    id="email" placeholder="Enter email" name="email" [(ngModel)]="cust.Email" #validEmail="ngModel">
+                @if(validEmail.invalid && (validEmail.touched || validEmail.dirty)){
+                <h6 style="color: red; font-size: smaller;" [hidden]="!validEmail.errors!['required']">This field is required.</h6>
+                <h6 style="color: red; font-size: smaller;" [hidden]="!validEmail.errors!['pattern']">Invalid email address.</h6>
+                }
+            </div>
+        </div>
+
+        <!-- תוספת בטופס הרשמה -->
+        @if(this.cs.flagSignUp){ 
+            <div class="form-group">
+            <label class="control-label col-sm-2" for="dateOfBirth">Date Of Birth:</label>
+            <div class="col-sm-10">
+                <input type="date" class="form-control" id="dateOfBirth" placeholder="Enter date of Birth"
+                    name="dateOfBirth" [(ngModel)]="cust.DateOfBirth" #validDate="ngModel"
+                    [max]="today">
+            </div>
+        </div>}
+        <br>
+
+        <app-button type="submit" btnValue="OK"
+         [disabled]="myForm.invalid!">
+         </app-button>
+        
+    </form>
+</div>
+<br><br><br><br>

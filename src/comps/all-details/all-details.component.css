@@ -1,0 +1,87 @@
+/* עיצוב הרכיבים */
+.container {
+    margin-top: 20px;
+    margin-right: -6%;
+}
+
+/* עיצוב הכרטיסים */
+.product-card {
+    background-color: #fff;
+    padding: 23px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    position: relative;
+    display: flex; /* משתמשים בפריסת פלקס */
+    flex-direction: column; /* כיוונים כלפי למעלה-למטה */
+    justify-content: space-between; /* משאירים מקום בין התוכן לכפתורים */
+    padding-bottom: 15px;
+    height:600px;
+    width: 550px;
+    transition: transform 0.2s, box-shadow 0.2s; /* אפקט מעבר חלק */
+}
+
+.product-card:hover {
+    transform: scale(1.02); /* הגדלה קלה */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); /* צל חזק יותר בעת ריחוף */
+}
+
+#b{
+    margin-right: 80%;
+}
+
+button {
+    position: absolute; /* העבירת הכפתור ל"השפה" */
+    bottom: 20px; /* 20px */
+    right: 20px; /* 20px */
+  }
+
+/* .card-img-top {
+    width: 100%;
+    height: auto;
+} */
+
+.card-img-top {
+    width: 500px; /* גודל קבוע לתמונה */
+    height: 300px; /* גודל קבוע לתמונה */
+    object-fit: cover; /* הקטנה אוטומטית של התמונה, כדי לאפשר גודל קבוע */
+    border-radius: 10px; /* קולטור ראובר */
+    /* border-color: #333; */
+}
+
+.product-info {
+    padding: 10px 0;
+}
+
+/* .product-name {
+    font-size: 18px;
+    font-weight: bold;
+} */
+
+.text{
+    color:#333;
+}
+
+.product-price {
+    font-size: 16px;
+    color: #333;
+}
+
+.button-container {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* מדיה קוורי לרספונסיביות */
+@media (max-width: 768px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        /* 2 כרטיסים בשורה במסכים קטנים */
+    }
+}
+
+@media (max-width: 480px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+        /* כרטיס אחד בשורה במסכים קטנים מאוד */
+    }
+}

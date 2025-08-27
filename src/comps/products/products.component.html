@@ -1,0 +1,99 @@
+<div class="container">
+  <br>
+  <h2>Products</h2>
+  <br>
+  <div class="row">
+
+    <!-- סינונים ומיונים -->
+    <div class="col-md-2.5">
+      <div class="filter-sort-container">
+        <h1>Filter</h1>
+        <div class="filter-group">
+          <input type="number" class="form-control filter-input" id="min" placeholder="Min Price" name="min"
+            [(ngModel)]="min">
+        </div>
+
+        <div class="filter-group">
+          <input type="number" class="form-control filter-input" id="max" placeholder="Max Price" name="max"
+            [(ngModel)]="max">
+        </div>
+
+        <div class="filter-group">
+          <select name="comp" class="form-control filter-select" [(ngModel)]="comp">
+            <option value="" disabled selected>Choose Company</option>
+            @for(c of allComp; track c.CompanyId) {
+            <option [ngValue]="c.CompanyName">{{c.CompanyName}}</option>
+            }
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <select name="cat" class="form-control filter-select" [(ngModel)]="cat">
+            <option value="" disabled selected>Choose Category</option>
+
+            @for(c of allCat; track c.CategoryId) {
+            <option [ngValue]="c.CategoryName">{{c.CategoryName}}</option>
+            }
+
+          </select>
+          <br>
+
+          <app-button btnValue="filter" btnIcon="fa-solid fa-arrow-circle-right" (fromB)="filter()"
+            [disabled]="!(min!=min1 && min || max!=max1 && max || comp || cat)"></app-button>
+        </div>
+        <br><br>
+
+        <div class="sort-container">
+          <h1>Sort</h1>
+          <div>
+            <label class="sort-label">
+              <input type="radio" class="sort-radio" id="minPrice" value="from min price to max price" name="sortBy"
+                (change)="sort('minPrice')">
+              Min Price
+            </label>
+          </div>
+          <div>
+            
+            <label class="sort-label">
+              <input type="radio" class="sort-radio" id="maxPrice" value="from max price to min price" name="sortBy"
+                (change)="sort('maxPrice')">
+              Max Price
+            </label>
+          </div>
+          <div>
+
+            <label class="sort-label">
+              <input type="radio" class="sort-radio" id="lastDateUpdate" value="from last date update to earlier"
+                name="sortBy" (change)="sort('lastDateUpdate')">
+              Last Date Update
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- כרטיסי המוצרים -->
+    <div class="col-md-9">
+      <div class="products-grid" >
+        
+        @for(p of this.ps.allP; track p.ProdId) {
+        <div class="product-card" [ngClass]="p.QtyInInventory<1?'outOfStock':''">
+          <img class="card-img-top" src="{{p.Image}}" alt="{{p.ProdName}}">
+          <div class="product-info">
+            <p class="text">model: {{p.ProdName}}</p>
+            <p class="product-price">price: {{p.Price | currency:'ILS'}}</p>
+            <br><br>
+            <div class="button-container">
+              <app-button btnValue="details" btnIcon="fa-solid fa-info-circle" (fromB)="allDetails($event)"
+                [id]="p"></app-button>
+              <app-button btnValue="add to cart" btnIcon="fa-solid fa-cart-plus" id="add"
+                (fromB)="this.pays.addToCart($event)" [disabled]="!(p.QtyInInventory>0)" [id]="p"></app-button>
+            </div>
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+  <br><br>
+</div>

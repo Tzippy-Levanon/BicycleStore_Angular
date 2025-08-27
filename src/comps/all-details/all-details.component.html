@@ -1,0 +1,28 @@
+<div class="container">
+  <br><br>
+  <div class="button-container">
+    <app-button btnValue="back" btnIcon="" (fromB)="this.close()">
+    </app-button>
+    <app-button id="b" btnValue="add to cart" btnIcon="fa-solid fa-cart-plus" (fromB)="this.payS.addToCart($event)"
+      [disabled]="!(currentP.QtyInInventory>0)" [id]="currentP">
+    </app-button>
+  </div>
+
+  <br><br>
+  <div class="product-card">
+    <img class="card-img-top" src="{{currentP.Image}}" alt="{{currentP.ProdName}}">
+    <div class="product-info">
+
+      <p class="text">model: {{currentP.ProdName}}</p>
+      <p class="text">category: {{currentP.CategoryName}}</p>
+      <p class="text">company: {{currentP.CompanyName}}</p>
+      <p class="text">description: {{currentP.ProdDesc}}</p>
+      <p class="text">last date update: {{currentP.LastDateUpdate|date:'dd/MM/yy'}}</p>
+      <p class="product-price">price: {{currentP.Price | currency:'ILS'}}</p>
+      <!-- תצוגת הכמות במלאי במקרה וקיים במלאי 10 מוצרים ומטה -->
+      @if(currentP.QtyInInventory<=10){
+         <p class="text">quantity in inventory: {{currentP.QtyInInventory}}</p>
+        }
+        <br><br>
+        <br>
+    </div>

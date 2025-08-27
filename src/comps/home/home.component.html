@@ -1,0 +1,67 @@
+<header class="hero-section">
+  <div class="hero-content">
+    <h1>Welcome to Bicycle Shop</h1>
+    <p>Your one-stop destination for all bicycle needs</p>
+    <app-button class="btn primary-btn" btnValue="shop now" (fromB)="products()" [id]=""></app-button>
+  </div>
+</header>
+
+<main>
+  <section class="bicycle-gallery">
+    <div class="container">
+      <h2>Our Bicycles</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item"><img src="pic/תמונה 7.webp" alt="Bike 1"></div>
+        <div class="gallery-item"><img src="pic/אופניים2.webp" alt="Bike 2"></div>
+        <div class="gallery-item"><img src="pic/אופניים3.webp" alt="Bike 3"></div>
+        <div class="gallery-item"><img src="pic/אופניים6.webp" alt="Bike 4"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-us">
+    <div class="container">
+      <h2>About Us</h2>
+      <p>We are passionate about bicycles and committed to providing the best products and services to our customers.
+        Our team of experts is here to help you find the perfect bike for your needs.</p>
+    </div>
+  </section>
+
+  <section class="customer-reviews">
+    <div class="container">
+      <h2>Customer Reviews</h2>
+      <div class="reviews-grid">
+        <div class="review-item">
+          <p>"Great service and amazing products!" - John Doe</p>
+        </div>
+        <div class="review-item">
+          <p>"I love my new bike! Thank you!" - Jane Smith</p>
+        </div>
+        <div class="review-item">
+          <p>"Highly recommend this shop!" - Michael Johnson</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-us">
+    <div class="container">
+      <h2>Contact Us</h2>
+      <form>
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email">
+        <label for="message">Message:</label>
+        <textarea id="message" name="message"></textarea>
+        <app-button type="submit" class="btn primary-btn" btnValue="send" (fromB)="send()" [id]=""></app-button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2025 Bicycle Shop. All rights reserved.</p>
+  </div>
+</footer>

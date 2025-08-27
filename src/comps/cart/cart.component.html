@@ -1,0 +1,46 @@
+@if(allP.length==0){
+<p>Your shopping cart is empty!</p>
+}
+@else{
+<div class="container">
+    <br><br>
+
+    <app-button btnValue="save your order" btnIcon="" (fromB)="save()">
+    </app-button>
+    <br><br>
+
+    <div class="col-md-9">
+        <div class="products-grid">
+            @for(p of allP; track p.ProdId)
+            {
+            <div class="product-card">
+                <img class="card-img-top" src="{{p.Image}}" alt="{{p.ProdName}}">
+                <div class="product-info">
+
+                    <p class="text">model: {{p.ProdName}}</p>
+                    <p class="text">description: {{p.ProdDesc}}</p>
+                    <p class="product-price">price: {{p.Price|currency:'ILS'}}</p>
+                    <!-- <p class="text">quantity: {{oneShoppingD(p.ProdId!)!.Qty}}</p> -->
+                    <p class="product-price">total price: {{oneShoppingD(p.ProdId!)!.Qty*p.Price |currency:'ILS'}}</p>
+
+                    <div class="button-container">
+                        <app-button btnIcon="fa-solid fa-plus-circle" (fromB)="plus($event)"
+                            [id]="p.ProdId" [disabled]="oneShoppingD(p.ProdId!)!.Qty>=p.QtyInInventory">
+                        </app-button>
+                        <p id="c" class="text">{{oneShoppingD(p.ProdId!)!.Qty}}</p>
+                        <app-button btnIcon="fa-solid fa-minus-circle" (fromB)="minus($event)" [id]="p.ProdId"
+                            [disabled]="oneShoppingD(p.ProdId!)!.Qty==0">
+                        </app-button>
+                        <app-button btnValue="remove" btnIcon="fa-solid fa-trash-alt" (fromB)="remove($event)"
+                            [id]="p.ProdId">
+                        </app-button>
+                    </div>
+
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</div>
+<br><br>
+}

@@ -1,0 +1,34 @@
+<br><br>
+<div class="payment-form">
+  <h2>Credit Card Payment Form</h2>
+  <form>
+    <div class="form-group">
+      <label for="name">Cardholder Name:</label>
+      <input type="text" id="name" name="name" [(ngModel)]="name" />
+    </div>
+    <div class="form-group">
+      <label for="cardNumber">Credit Card Number:</label>
+      <input type="text" id="cardNumber" name="cardNumber" [(ngModel)]="cardNumber" />
+    </div>
+    <div class="form-group">
+      <label for="expiryDate">Expiry Date:</label>
+      <input type="text" id="expiryDate" name="expiryDate" [(ngModel)]="expiryDate" placeholder="MM/YY" />
+    </div>
+    <div class="form-group">
+      <label for="cvv">CVV:</label>
+      <input type="text" id="cvv" name="cvv" [(ngModel)]="cvv" />
+    </div>
+    <div class="form-group">
+      <label for="address">Customer address:</label>
+      <input type="text" id="address" name="address" [(ngModel)]="address" />
+    </div>
+    <br>
+
+    <app-button btnValue="OK"
+      [disabled]="!(name!='' && name && cardNumber!='' && cardNumber && expiryDate!='' && expiryDate && cvv.length==3 && cvv&& address!='' && address)"
+      (fromB)="pay()">
+    </app-button>
+    <br>
+  </form>
+</div>
+<br><br>

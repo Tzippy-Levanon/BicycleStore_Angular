@@ -1,0 +1,24 @@
+<!-- תפריט ניווט -->
+<nav class="navbar navbar-expand-sm bg-dark navbar-dark bicycle-navbar">
+  <div class="container-fluid d-flex justify-content-between align-items-center">
+    <img src="pic/logo.png" class="navbar-logo">
+    <div></div>
+    <ul class="navbar-nav mx-auto">
+      <li class="nav-item">
+        <a class="nav-link bicycle-link" routerLink="Home" routerLinkActive="active">Home</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link bicycle-link" routerLink="Products" routerLinkActive="active">All Products</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link bicycle-link" routerLink="LogIn" routerLinkActive="active">Log In</a>
+      </li>
+    </ul>
+    
+    <label for="count" >{{this.ss.count()}}</label>
+    <img class="nav-item" id="ing" src="pic/cart.png" alt="cart" routerLink="Cart">
+    <div></div>
+  </div>
+</nav>
+
+<router-outlet></router-outlet>
